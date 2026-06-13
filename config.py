@@ -5,9 +5,9 @@
 # ============================================================
 
 # --- API Telegram (получите на https://my.telegram.org) ---
-API_ID = 0
-API_HASH = ""
-PHONE = ""
+API_ID = 2040  # дефолт из Telegram Desktop; свой ключ: https://my.telegram.org/apps
+API_HASH = "b18441a1ff607e10a989891a5462e627"
+PHONE = ""  # укажите номер в settings.env или TG_PHONE
 SESSION_NAME = "ai_session"
 
 
@@ -71,13 +71,25 @@ LOG_INTERVAL_MINUTES = 1
 LOG_INTERVAL_HOURS = LOG_INTERVAL_MINUTES / 60
 
 
+def _strip_numeric_suffix(value: str) -> str:
+    stripped = value.strip()
+    if len(stripped) > 1 and stripped[-1].lower() == "m":
+        return stripped[:-1].strip()
+    return stripped
+
+
+def _is_valid_phone(phone: str) -> bool:
+    digits = "".join(ch for ch in phone if ch.isdigit())
+    return len(digits) >= 7
+
+
 def validate_telegram_config() -> None:
     missing = []
     if API_ID <= 0:
         missing.append("API_ID/TG_API_ID")
     if not API_HASH:
         missing.append("API_HASH/TG_API_HASH")
-    if not PHONE:
+    if not _is_valid_phone(PHONE):
         missing.append("PHONE/TG_PHONE")
 
     if missing:
@@ -123,7 +135,7 @@ def _to_bool(value: str, default: bool) -> bool:
 
 def _to_int(value: str, default: int) -> int:
     try:
-        return int(value.strip())
+        return int(_strip_numeric_suffix(value))
     except (TypeError, ValueError, AttributeError):
         return default
 
@@ -147,7 +159,7 @@ def _non_empty(value: str | None) -> str | None:
 
 def _to_float(value: str, default: float) -> float:
     try:
-        return float(value.strip())
+        return float(_strip_numeric_suffix(value))
     except (TypeError, ValueError, AttributeError):
         return default
 
