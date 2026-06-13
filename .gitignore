@@ -1,0 +1,65 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments and local wheels
+.venv/
+.venv*/
+venv/
+env/
+.tmp_wheels/
+
+# Local config and secrets
+.env
+.env.*
+!.env.example
+settings.env
+config_ui_py/settings.env
+config_ui_cpp/settings.env
+*.session
+*.session-journal
+*.sqlite
+*.sqlite3
+*.db
+*.pem
+*.key
+
+# Runtime logs and private chat data
+logs/
+*.log
+activity.jsonl
+style_data.jsonl
+chat_history.txt
+tg_dataset/
+whitelist.json
+
+# Generated ML artifacts and large model files
+models/
+model.pt
+tokenizer.json
+lora_adapter/
+*.gguf
+*.safetensors
+*.pt
+*.pth
+*.bin
+
+# CMake / native build output
+build/
+cmake-build-*/
+config_ui_cpp/build/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
