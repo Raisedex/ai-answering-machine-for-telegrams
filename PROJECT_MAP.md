@@ -1,84 +1,86 @@
+# My Project
+
+🌐 [English](PROJECT_MAP.md) | [Русский](PROJECT_MAP-RU.md) 
+
 # Project Map
 
-Краткая карта проекта для новых разработчиков и ревью перед релизом.
+A brief project roadmap for new developers and pre-release review.
 
-## Назначение
+## Purpose
 
-Проект представляет собой локальный Telegram userbot с двумя режимами генерации:
+The project is a local Telegram userbot with two generation modes:
 
-- `GGUF` через `llama-cpp-python` для локальных LLM-моделей.
-- `MiniGPT` через PyTorch для собственной небольшой Transformer-модели.
+- GGUF via llama-cpp-python for local LLM models.
+- MiniGPT via PyTorch for a custom small Transformer model.
 
-Основной интерфейс пользователя - Telegram. Для настройки есть локальные GUI-утилиты и CLI-скрипты.
+The primary user interface is Telegram. Local GUI utilities and CLI scripts are available for configuration.
 
-## Стек
+## Stack
 
 - Python 3.11+
 - Telethon
 - llama-cpp-python
 - PyTorch
-- Tkinter для Python GUI
-- C++ / WinAPI для альтернативного GUI
-- PowerShell и BAT-скрипты для Windows-запуска
+- Tkinter for Python GUI
+- C++ / WinAPI for an alternative GUI
+- PowerShell and BAT scripts for Windows launch
 
-## Основные модули
+## Main Modules
 
-- `bot.py` - главный Telegram userbot: обработка сообщений, команд, whitelist/blacklist, задержек, медиа, выбора backend и генерации ответов.
-- `config.py` - безопасные настройки по умолчанию и загрузка локальных override из `settings.env` и env-переменных.
-- `llm_engine.py` - GGUF backend на `llama-cpp-python`, контекст диалога, генерация и накопление style-пар.
-- `model.py` - локальная MiniGPT/Transformer модель.
-- `train.py` - обучение MiniGPT на датасетах в формате `<USER>:` / `<BOT>:`.
-- `tokenizer.py` - простой tokenizer для MiniGPT.
-- `test_chat.py` - локальный чат без Telegram API.
-- `whitelist.py` - whitelist/blacklist и per-user параметры генерации.
-- `logger.py` - периодическая статистика и локальный runtime-лог.
-- `reply_utils.py` - чистка reasoning-блоков и выделение видимого ответа.
-- `quant_utils.py` - выбор GGUF-кванта, TurboQuant helpers и dynamic int8 для MiniGPT.
-- `convert_dataset.py` - конвертер CSV/JSON/JSONL/Parquet/TXT в формат `<USER>:` / `<BOT>:`.
-- `export_history.py` - экспорт истории Telegram в обучающий формат.
-- `finetune_lora.py` - заготовка LoRA-дообучения через HuggingFace/PEFT.
-- `adversarial_chat.py` - интерактивный стресс-тест MiniGPT.
-- `telegram_auth_only.py` - отдельная проверка Telethon-авторизации без загрузки модели.
+- `bot.py` - the main Telegram userbot: handling messages, commands, whitelist/blacklist, delays, media, backend selection, and response generation.
+- `config.py` - secure default settings and loading local overrides from `settings.env` and env variables.
+- `llm_engine.py` - GGUF backend on `llama-cpp-python`, dialog context, generation and accumulation of style pairs.
+- `model.py` - local MiniGPT/Transformer model.
+- `train.py` - MiniGPT training on datasets in the `<USER>:` / `<BOT>:` format.
+- `tokenizer.py` - A simple tokenizer for MiniGPT.
+- `test_chat.py` - Local chat without the Telegram API.
+- `whitelist.py` - Whitelist/blacklist and per-user generation parameters.
+- `logger.py` - Periodic statistics and local runtime log.
+- `reply_utils.py` - Reasoning block cleaning and visible response highlighting.
+- `quant_utils.py` - Selecting a GGUF quant, TurboQuant helpers, and dynamic int8 for MiniGPT.
+- `convert_dataset.py` - Converter for CSV/JSON/JSONL/Parquet/TXT to the `<USER>:` / `<BOT>:` format. - `export_history.py` - Telegram history export to a training format.
+- `finetune_lora.py` - LoRA pretraining template using HuggingFace/PEFT.
+- `adversarial_chat.py` - MiniGPT interactive stress test.
+- `telegram_auth_only.py` - Telegram authentication test without loading the model.
 
-## GUI и запуск 
+## GUI and Launch
 
-GUI настройки:
+GUI settings:
 
-- `config_ui_py/app.py` - Python/Tkinter GUI.           `GUI не работает`
+- `config_ui_py/app.py` - Python/Tkinter GUI. `GUI not working`
 - `config_ui_cpp/src/main.cpp` - C++ WinAPI GUI.
 
-Windows-скрипты:
+Windows scripts:
 
-- `start_bot.bat` - меню запуска.
-- `start_autoreply.ps1` - запуск бота, включая detached-режим.
-- `start_autoreply_dual.ps1` - запуск в двух окнах.
-- `run_bot_console.ps1` - консольный запуск с UTF-8 и записью в лог.
-- `stop_autoreply.ps1` - остановка запущенного бота.
-- `watch_bot_log.ps1` - просмотр логов.
-- `rebuild_cuda.cmd` - переустановка `llama-cpp-python` с CUDA.
+- `start_bot.bat` - launch menu.
+- `start_autoreply.ps1` - bot launch, enabling detached mode. - `start_autoreply_dual.ps1` - Run in two windows.
+- `run_bot_console.ps1` - Console launch with UTF-8 and logging.
+- `stop_autoreply.ps1` - Stop a running bot.
+- `watch_bot_log.ps1` - View logs.
+- `rebuild_cuda.cmd` - Reinstall `llama-cpp-python` with CUDA.
 
-Локальный тест:
+Local test:
 
-```powershell
-python test_chat.py --mode gguf       ##зависит от выбранной модели 
-python test_chat.py --mode minigpt    ##зависит от выбранной модели 
+```Powershell
+python test_chat.py --mode gguf ##depends on the selected model
+python test_chat.py --mode minigpt ##depends on the selected model
 ```
 
-Запуск бота:
+Running the bot:
 
-```powershell
+```Powershell
 python bot.py --mode auto
 ```
 
-## Конфигурация
+## Configuration
 
-Приоритет источников настроек:
+Settings source priority:
 
-1. Значения по умолчанию в `config.py`.
-2. Локальный `config_ui_py/settings.env` или `config_ui_cpp/settings.env`.
-3. Env-переменные.
+1. Default values ​​in `config.py`.
+2. Local `config_ui_py/settings.env` or `config_ui_cpp/settings.env`.
+3. Env variables.
 
-Основные env-переменные:
+Main environment variables:
 
 - `TG_API_ID`
 - `TG_API_HASH`
@@ -92,50 +94,48 @@ python bot.py --mode auto
 - `GGUF_CONTEXT_TURNS`
 - `ENABLE_TURBOQUANT`
 
-## Авторизация и API
+## Authorization and API
 
-Внешний API в проекте - Telegram API через Telethon.
+The external API in the project is the Telegram API via Telethon.
 
-Telethon используется в:
+Telethon is used in:
 
 - `bot.py`
 - `export_history.py`
 - `telegram_auth_only.py`
 
-`logger.py` отправляет отчеты через уже созданный Telethon client, если `LOG_CHANNEL` настроен.
+`logger.py` sends reports through an already created Telethon client if `LOG_CHANNEL` is configured.
 
-Сетевых OpenAI/Anthropic API в проекте нет. LLM-инференс выполняется локально.
+There are no OpenAI/Anthropic network APIs in the project. LLM inference is performed locally.
 
-## Потоки данных
+## Data Streams
 
 Telegram runtime:
 
-1. `bot.py` получает сообщение через Telethon.
-2. Whitelist/blacklist и настройки ответа проверяются через `whitelist.py`.
-3. Backend выбирается по `MODEL_BACKEND` или CLI-флагу.
-4. GGUF-ответ генерируется через `llm_engine.py`, MiniGPT-ответ - через `model.py`.
-5. `reply_utils.py` чистит reasoning-блоки и служебные фрагменты.
-6. Ответ отправляется обратно в Telegram.
-7. `logger.py` пишет локальную статистику и при настройке отправляет отчет в `LOG_CHANNEL`.
+1. `bot.py` receives a message via Telethon.
+2. Whitelist/blacklist and response settings are checked via `whitelist.py`.
+3. The backend is selected using `MODEL_BACKEND` or a CLI flag.
+4. The GGUF response is generated via `llm_engine.py`, and the MiniGPT response is generated via `model.py`.
+5. `reply_utils.py` cleans up reasoning blocks and service fragments.
+6. The response is sent back to Telegram.
+7. `logger.py` writes local statistics and, when configured, sends a report to `LOG_CHANNEL`.
 
-Обучение MiniGPT:
+MiniGPT Training:
 
-1. `export_history.py` или `convert_dataset.py` готовит данные.
-2. `train.py` читает пары `<USER>:` / `<BOT>:`.
-3. `model.py` обучается и сохраняет локальные артефакты.
+1. `export_history.py` or `convert_dataset.py` prepares the data.
+2. `train.py` reads `<USER>:` / `<BOT>:` pairs.
+3. `model.py` trains and saves local artifacts.
 
-LoRA-ветка:
+LoRA Branch:
 
-1. `llm_engine.py` может накапливать пары в `style_data.jsonl`.
-2. `finetune_lora.py` использует эти пары для LoRA-дообучения.
-3. LoRA-артефакты остаются локальными и не коммитятся.
+1. `llm_engine.py` can accumulate pairs in `style_data.jsonl`.
+2. `finetune_lora.py` uses these pairs for LoRA retraining.
+3. LoRA artifacts remain local and are not committed.
 
-## Известные ограничения
+## Known Limitations
 
-- MiniGPT-ветка и GGUF-ветка развиваются независимо; перед изменениями нужно проверять оба режима.
-- Датасеты должны быть приведены к формату, который ожидает `train.py`.
-- LoRA-дообучение подготовлено отдельным скриптом, но runtime GGUF требует отдельной проверки совместимости с выбранной моделью.
-- Большие GGUF-модели и `GGUF_N_CTX` требуют осторожной настройки RAM/VRAM.
-- GUI может не покрывать все низкоуровневые GGUF-настройки.
-- Проекту полезны автоматические тесты и CI для базовой проверки импортов, конвертации данных и post-processing ответов.
-
+- The MiniGPT branch and the GGUF branch are developed independently; both modes should be tested before making changes.
+- Datasets must be converted to the format expected by `train.py`. - LoRA pretraining is prepared by a separate script, but the GGUF runtime requires a separate compatibility check with the selected model.
+- Large GGUF models and `GGUF_N_CTX` require careful RAM/VRAM configuration.
+- The GUI may not cover all low-level GGUF settings.
+- The project would benefit from automated tests and CI for basic import validation, data conversion, and post-processing.
