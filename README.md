@@ -129,17 +129,26 @@ python bot.py --mode minigpt
 ## Preparing data and training MiniGPT (optional)
 
 1. Exporting conversations from Telegram:
+1. Exporting conversations from Telegram:
 
-```Powershell
+```bash
 python export_history.py
 ```
 
-The script generates `chat_history.txt` in the following format:
+The script now exports conversations into the `tg_dataset/` folder. It writes one JSONL file per chat plus aggregated files:
 
-```text
-<USER>: ...
-<BOT>: ...
-```
+- `tg_dataset/<type>_<name>_<chat_id>.jsonl` — per-chat records (grouped turns).
+- `tg_dataset/full_dataset.jsonl` — all records combined.
+- `tg_dataset/finetune_pairs.jsonl` — context → response pairs for fine-tuning.
+
+You can control which chats are exported via CLI options or in-script settings:
+
+- `--select` — interactively choose chats from the list.
+- `--match "substring"` — filter chats by substring in title.
+- `--chat-id "id1,id2"` — export only these chat ids.
+- `--limit N` — override `LIMIT_PER_CHAT` (max messages per chat).
+
+Advanced: you may predefine named chats in the script using `NAMED_CHATS` and control export set with `SPECIFIC_CHATS` (see comments at the top of `export_history.py`). Examples are in the file header.
 
 2. Converting external datasets:
 
